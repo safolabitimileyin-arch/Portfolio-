@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>To-Do List</title>
+<style>
+  body { background: #0f172a; color: white; text-align: center; font-family: Arial; padding: 20px; }
+  h2 { color: #facc15; }
+  input { width: 200px; height: 40px; font-size: 16px; padding: 5px; border-radius: 8px; border: none; }
+  button { height: 45px; padding: 0 15px; font-size: 16px; background: #38bdf8; border: none; border-radius: 8px; }
+  ul { list-style: none; padding: 0; }
+  li { background: white; color: black; padding: 12px; margin: 8px auto; width: 280px; border-radius: 8px; display: flex; justify-content: space-between; }
+  li button { background: red; color: white; height: 30px; }
+</style>
+</head>
+<body>
+
+<h2>My To-Do List</h2>
+<p>What do you want to do today?</p>
+
+<input id="task" placeholder="Type your task...">
+<button onclick="addTask()">Add</button>
+
+<ul id="list"></ul>
+
+<br>
+<a href="index.html" style="color: white;">Back to Portfolio</a>
+
+<script>
+function addTask(){
+  let input = document.getElementById('task');
+  if(input.value === ''){ alert('Type something first!'); return; }
+  let li = document.createElement('li');
+  li.innerHTML = input.value + ' <button onclick="this.parentElement.remove()">X</button>';
+  document.getElementById('list').appendChild(li);
+  input.value = '';
+}
+</script>
+
+</body>
+  </html>
