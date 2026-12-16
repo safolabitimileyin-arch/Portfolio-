@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calculator</title>
+<style>
+  body { background: #0f172a; color: white; text-align: center; font-family: Arial; }
+  input { width: 230px; height: 45px; font-size: 22px; text-align: right; margin: 20px; }
+  button { width: 55px; height: 55px; font-size: 20px; margin: 4px; background: #38bdf8; border: none; border-radius: 10px; }
+  .equal { background: #facc15; }
+</style>
+</head>
+<body>
+
+<h2>My Calculator</h2>
+<input id="screen" readonly>
+<br>
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button onclick="add('/')">/</button>
+<br>
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button onclick="add('*')">x</button>
+<br>
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button onclick="add('-')">-</button>
+<br>
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+<button onclick="calc()" class="equal">=</button>
+<button onclick="add('+')">+</button>
+<br><br>
+<button onclick="clearScreen()" style="width: 240px; background: red; color: white;">CLEAR</button>
+<br><br>
+<a href="index.html" style="color: white;">Back to Portfolio</a>
+
+<script>
+function add(v){ document.getElementById('screen').value += v; }
+function calc(){ document.getElementById('screen').value = eval(document.getElementById('screen').value); }
+function clearScreen(){ document.getElementById('screen').value = ''; }
+</script>
+
+</body>
+</html>
